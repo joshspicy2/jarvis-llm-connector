@@ -107,7 +107,7 @@
   },
   {
    "parameters": {
-    "jsCode": "\nconst v = $('Validate').first().json;\nconst p = $input.first().json || {};\nconst pr = p.properties || {};\nconst text = x => !x ? '' : x.select ? (x.select.name || '') : x.title ? x.title.map(t => t.plain_text).join('') : '';\nconst norm = s => String(s || '').replace(/-/g, '').toLowerCase();\nconst APPROVALS_DB = 'a807f4c25dfe4ce388626726b7d99f6d';\nlet error = '';\nif (!p.id || norm(p.id) !== norm(v.id)) error = 'Approval not found';\nelse if (!p.parent || norm(p.parent.database_id) !== APPROVALS_DB) error = 'Page is not an Approvals row';\nelse if (text(pr.Status) !== 'Awaiting Approval') error = 'Approval is not Awaiting Approval; it cannot be decided';\nreturn [{ json: { can_decide: error === '', error } }];\n"
+    "jsCode": "\nconst v = $('Validate').first().json;\nconst p = $input.first().json || {};\nconst pr = p.properties || {};\nconst text = x => !x ? '' : x.select ? (x.select.name || '') : x.title ? x.title.map(t => t.plain_text).join('') : '';\nconst norm = s => String(s || '').replace(/-/g, '').toLowerCase();\nconst APPROVALS_DB = '74ec07c18ac5834291b50142f9c2ba65';\nlet error = '';\nif (!p.id || norm(p.id) !== norm(v.id)) error = 'Approval not found';\nelse if (!p.parent || norm(p.parent.database_id) !== APPROVALS_DB) error = 'Page is not an Approvals row';\nelse if (text(pr.Status) !== 'Awaiting Approval') error = 'Approval is not Awaiting Approval; it cannot be decided';\nreturn [{ json: { can_decide: error === '', error } }];\n"
    },
    "name": "Guard",
    "type": "n8n-nodes-base.code",
@@ -213,7 +213,7 @@
     "operation": "create",
     "databaseId": {
      "__rl": true,
-     "value": "5b18e20e5aba4be787a1eaedf2217da3",
+     "value": "17fc07c18ac5828394b981fa327cb904",
      "mode": "id"
     },
     "title": "Approval decided",

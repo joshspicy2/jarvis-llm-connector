@@ -22,7 +22,7 @@ Workflow files (all in `dashboard/n8n/`, each with a sibling `.md`; `dashboard/n
    (their schemas are unverified).
 3. **Approvals database**: already created in Notion exactly as `docs/NOTION-SCHEMA.md` says (property names and
    select options must match, or the Notion nodes fail; do not rename them). Only a human moves Status off
-   *Awaiting Approval*; agents never set Approved. Its ID (`a807f4c25dfe4ce388626726b7d99f6d`) is already in the
+   *Awaiting Approval*; agents never set Approved. Its ID (`74ec07c18ac5834291b50142f9c2ba65`) is already in the
    workflows that use it (`Create Approval` Code node `Chunk Draft`, `Notion Approvals`); if you recreate the
    database, replace it everywhere.
 4. **Create credentials in the n8n UI** (Credentials -> New). Names only; values are pasted in the UI and never

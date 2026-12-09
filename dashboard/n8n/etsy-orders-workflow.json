@@ -256,7 +256,7 @@
     "operation": "create",
     "databaseId": {
      "__rl": true,
-     "value": "5b18e20e5aba4be787a1eaedf2217da3",
+     "value": "17fc07c18ac5828394b981fa327cb904",
      "mode": "id"
     },
     "title": "={{ 'Etsy order: ' + $('Validate Order').first().json.order_id }}",
@@ -613,7 +613,7 @@
   },
   {
    "parameters": {
-    "jsCode": "const p = $('Build Draft').first().json;\nconst TITLE = p.title, AGENT = 'Etsy', TYPE = 'Reply', DRAFT = p.draft, RELATED = 'Etsy order ' + p.order_id;\n\n// Notion rich-text items hold at most 2000 chars, so Draft is written as several rich_text items of <=1900 chars.\n// Concatenating the items' plain_text (what QA does) gives back the exact original text. Nothing is truncated.\nconst MAX = 1900;\nconst chunk = (s) => {\n  const out = [];\n  let i = 0;\n  while (i < s.length) {\n    let end = Math.min(i + MAX, s.length);\n    if (end < s.length) { const c = s.charCodeAt(end - 1); if (c >= 0xD800 && c <= 0xDBFF) end -= 1; } // do not split a surrogate pair\n    out.push(s.slice(i, end));\n    i = end;\n  }\n  return out;\n};\nconst rich = (s) => chunk(String(s)).map(c => ({ type: 'text', text: { content: c } }));\nconst body = {\n  parent: { database_id: 'a807f4c25dfe4ce388626726b7d99f6d' },\n  properties: {\n    'Title': { title: [{ type: 'text', text: { content: String(TITLE).slice(0, 150) } }] },\n    'Agent': { select: { name: AGENT } },\n    'Type': { select: { name: TYPE } },\n    'Draft': { rich_text: rich(DRAFT) },\n    'Status': { select: { name: 'Awaiting Approval' } },\n    'QA Result': { select: { name: 'Not checked' } },\n    'Related Job': { rich_text: rich(String(RELATED).slice(0, 1900)) }\n  }\n};\nreturn [{ json: { notionBody: body } }];\n"
+    "jsCode": "const p = $('Build Draft').first().json;\nconst TITLE = p.title, AGENT = 'Etsy', TYPE = 'Reply', DRAFT = p.draft, RELATED = 'Etsy order ' + p.order_id;\n\n// Notion rich-text items hold at most 2000 chars, so Draft is written as several rich_text items of <=1900 chars.\n// Concatenating the items' plain_text (what QA does) gives back the exact original text. Nothing is truncated.\nconst MAX = 1900;\nconst chunk = (s) => {\n  const out = [];\n  let i = 0;\n  while (i < s.length) {\n    let end = Math.min(i + MAX, s.length);\n    if (end < s.length) { const c = s.charCodeAt(end - 1); if (c >= 0xD800 && c <= 0xDBFF) end -= 1; } // do not split a surrogate pair\n    out.push(s.slice(i, end));\n    i = end;\n  }\n  return out;\n};\nconst rich = (s) => chunk(String(s)).map(c => ({ type: 'text', text: { content: c } }));\nconst body = {\n  parent: { database_id: '74ec07c18ac5834291b50142f9c2ba65' },\n  properties: {\n    'Title': { title: [{ type: 'text', text: { content: String(TITLE).slice(0, 150) } }] },\n    'Agent': { select: { name: AGENT } },\n    'Type': { select: { name: TYPE } },\n    'Draft': { rich_text: rich(DRAFT) },\n    'Status': { select: { name: 'Awaiting Approval' } },\n    'QA Result': { select: { name: 'Not checked' } },\n    'Related Job': { rich_text: rich(String(RELATED).slice(0, 1900)) }\n  }\n};\nreturn [{ json: { notionBody: body } }];\n"
    },
    "name": "Chunk Draft",
    "type": "n8n-nodes-base.code",
@@ -716,7 +716,7 @@
     "operation": "create",
     "databaseId": {
      "__rl": true,
-     "value": "5b18e20e5aba4be787a1eaedf2217da3",
+     "value": "17fc07c18ac5828394b981fa327cb904",
      "mode": "id"
     },
     "title": "={{ 'Etsy shipped: ' + $('Guard').first().json.order_id }}",

@@ -44,7 +44,7 @@
     "operation": "getAll",
     "databaseId": {
      "__rl": true,
-     "value": "a807f4c25dfe4ce388626726b7d99f6d",
+     "value": "74ec07c18ac5834291b50142f9c2ba65",
      "mode": "id"
     },
     "returnAll": false,
@@ -115,7 +115,7 @@
     "operation": "create",
     "databaseId": {
      "__rl": true,
-     "value": "5b18e20e5aba4be787a1eaedf2217da3",
+     "value": "17fc07c18ac5828394b981fa327cb904",
      "mode": "id"
     },
     "title": "={{ $json.task }}",
@@ -371,7 +371,7 @@
     "operation": "create",
     "databaseId": {
      "__rl": true,
-     "value": "5b18e20e5aba4be787a1eaedf2217da3",
+     "value": "17fc07c18ac5828394b981fa327cb904",
      "mode": "id"
     },
     "title": "={{ 'Published (' + $('Confirm publish result').item.json.channel + '): ' + $('Confirm publish result').item.json.title }}",
@@ -422,7 +422,7 @@
     "operation": "create",
     "databaseId": {
      "__rl": true,
-     "value": "5b18e20e5aba4be787a1eaedf2217da3",
+     "value": "17fc07c18ac5828394b981fa327cb904",
      "mode": "id"
     },
     "title": "={{ 'Publish FAILED: ' + $json.title }}",

@@ -2,8 +2,8 @@
 
 `weekly-report-workflow.json` serves `GET /webhook/jarvis/weekly-report`. It performs no writes anywhere.
 
-Flow: Webhook -> three parallel Notion getAll nodes (Agent Activity Log `5b18e20e5aba4be787a1eaedf2217da3`,
-Approvals `a807f4c25dfe4ce388626726b7d99f6d`, Pipeline `6cc3d9aad6d14fa39377673274a4cc5f`; all `simple: false`) -> Merge
+Flow: Webhook -> three parallel Notion getAll nodes (Agent Activity Log `17fc07c18ac5828394b981fa327cb904`,
+Approvals `74ec07c18ac5834291b50142f9c2ba65`, Pipeline `74bc07c18ac583938c3701e43cebdc8f`; all `simple: false`) -> Merge
 (only waits for all three) -> Code `Build report` (reads each Notion node by name) -> Respond.
 
 ## Response
