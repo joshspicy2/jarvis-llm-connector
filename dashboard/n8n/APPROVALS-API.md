@@ -2,7 +2,7 @@
 
 `approvals-api-workflow.json` serves `GET /webhook/jarvis/approvals` for the dashboard's APPROVALS panel.
 
-Flow: Webhook -> Notion getAll (Approvals DB `a807f4c25dfe4ce388626726b7d99f6d`, `simple: false`) -> Code -> Respond.
+Flow: Webhook -> Notion getAll (Approvals DB `74ec07c18ac5834291b50142f9c2ba65`, `simple: false`) -> Code -> Respond.
 The Code node keeps rows whose Status is `Awaiting Approval`, oldest first, max 25, and returns
 `[{id, title, agent, type, qa, related_job, created, preview}]`. `preview` is the first 160 characters of Draft with any
 `[estimate-json]` block removed. `qa` is Pass, Fail or Not checked.

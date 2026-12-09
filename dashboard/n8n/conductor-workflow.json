@@ -44,7 +44,7 @@
         "operation": "getAll",
         "databaseId": {
           "__rl": true,
-          "value": "6cc3d9aad6d14fa39377673274a4cc5f",
+          "value": "74bc07c18ac583938c3701e43cebdc8f",
           "mode": "id"
         },
         "returnAll": true,
@@ -73,7 +73,7 @@
         "operation": "getAll",
         "databaseId": {
           "__rl": true,
-          "value": "5b18e20e5aba4be787a1eaedf2217da3",
+          "value": "17fc07c18ac5828394b981fa327cb904",
           "mode": "id"
         },
         "returnAll": false,
@@ -113,7 +113,7 @@
         "operation": "getAll",
         "databaseId": {
           "__rl": true,
-          "value": "b89ec35e9c074425b6acdc6ec356fc5f",
+          "value": "452c07c18ac58244bf57817d8e875051",
           "mode": "id"
         },
         "returnAll": true,
@@ -233,7 +233,7 @@
         "operation": "create",
         "databaseId": {
           "__rl": true,
-          "value": "5b18e20e5aba4be787a1eaedf2217da3",
+          "value": "17fc07c18ac5828394b981fa327cb904",
           "mode": "id"
         },
         "title": "Daily brief",

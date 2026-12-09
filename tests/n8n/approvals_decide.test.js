@@ -22,7 +22,7 @@ function run(src, { input = [], refs = {} } = {}) {
 
 const ID = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
 const UUID = 'a1b2c3d4-e5f6-0718-293a-4b5c6d7e8f90';
-const DB = 'a807f4c25dfe4ce388626726b7d99f6d';
+const DB = '74ec07c18ac5834291b50142f9c2ba65';
 const validate = (body) => run(code('Validate'), { input: [{ body }] })[0].json;
 const ok = (o = {}) => ({ id: ID, decision: 'approve', decided_by: 'Makenzie', ...o });
 
@@ -87,7 +87,7 @@ describe('Guard', () => {
   const v = { id: ID, decision: 'approve', decided_by: 'Makenzie', new_status: 'Approved' };
   const pg = (status, o = {}) => ({
     id: o.id ?? UUID,
-    parent: o.parent === undefined ? { type: 'database_id', database_id: 'a807f4c2-5dfe-4ce3-8862-6726b7d99f6d' } : o.parent,
+    parent: o.parent === undefined ? { type: 'database_id', database_id: '74ec07c1-8ac5-8342-91b5-0142f9c2ba65' } : o.parent,
     properties: { Status: status === null ? { type: 'select', select: null } : { type: 'select', select: { name: status } } },
   });
   const guard = (page) => run(code('Guard'), { input: [page], refs: { Validate: [v] } })[0].json;

@@ -20,12 +20,12 @@ function run(src, { input = [], refs = {} } = {}) {
   return fn({ all: () => items, first: () => items[0] }, $);
 }
 
-const PIPELINE = '6cc3d9aad6d14fa39377673274a4cc5f';
+const PIPELINE = '74bc07c18ac583938c3701e43cebdc8f';
 const ID = '0123456789abcdef0123456789abcdef';
 const validate = (body) => run(code('Validate Move'), { input: [{ body }] })[0].json;
 const page = (o = {}) => ({
   id: ID,
-  parent: { type: 'database_id', database_id: o.db ?? '6cc3d9aa-d6d1-4fa3-9377-673274a4cc5f' },
+  parent: { type: 'database_id', database_id: o.db ?? '74bc07c1-8ac5-8393-8c37-01e43cebdc8f' },
   archived: false,
   properties: { Status: o.status === undefined ? { type: 'select', select: { name: 'Booked' } } : o.status },
   ...(o.extra || {}),
@@ -92,7 +92,7 @@ describe('Guard', () => {
     assert.equal(guard(page({ db: PIPELINE })).ok, true);
   });
   test('409 for a page in another database', () => {
-    const g = guard(page({ db: 'a807f4c25dfe4ce388626726b7d99f6d' }));
+    const g = guard(page({ db: '74ec07c18ac5834291b50142f9c2ba65' }));
     assert.equal(g.ok, false);
     assert.equal(g.code, 409);
   });
