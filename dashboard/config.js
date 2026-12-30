@@ -20,6 +20,6 @@ window.JARVIS_CONFIG = {
   POLL_MS: 30000,
   TIMEOUT_MS: 6000,
   CHAT_TIMEOUT_MS: 45000,
-  // Set true to skip network calls and always show sample data.
+  // Set true to skip network calls and show every panel as offline (for layout work).
   FORCE_SAMPLE: false,
 };

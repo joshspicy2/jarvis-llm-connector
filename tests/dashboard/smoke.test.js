@@ -73,23 +73,27 @@ async function setup(opts = {}) {
       case 'war-mode': return req.method() === 'POST' ? json({ enabled: req.postDataJSON().enabled }) : json(data.war);
       case 'activity-log': return json(data.log);
       case 'chat': return json({ reply: 'pong' });
-      case 'approvals': if (data.approvals) return json(data.approvals); break;
+      case 'approvals': return json(data.approvals || []);
       case 'etsy-sales': if (data.etsy) return json(data.etsy); break;
-      case 'weekly-report': if (data.report) return json(data.report); break;
+      case 'weekly-report': return json(data.report || {});
     }
     return route.fulfill({ status: 404, headers: CORS, body: '' });
   });
   await page.goto(`http://127.0.0.1:${PORT}/index.html`);
   return { ctx, page, posts };
 }
-const settle = page => page.waitForFunction(() => document.getElementById('conn').textContent !== 'sample data' || false, null, { timeout: 8000 }).catch(() => {});
+const settle = page => page.waitForFunction(() => document.getElementById('conn').textContent !== 'connecting…', null, { timeout: 8000 }).catch(() => {});
 
-test('1. all endpoints failing -> sample fallback', async () => {
+test('1. all endpoints failing -> says so, invents nothing', async () => {
   const { ctx, page } = await setup({ fail: true });
   try {
     await page.waitForFunction(() => document.getElementById('conn').textContent.includes('unreachable'));
-    assert.equal(await page.locator('.tag-sample:visible').count(), 4);
-    assert.match(await page.textContent('#conn'), /sample/);
+    assert.equal(await page.locator('.tag-sample:visible').count(), 3); // rules panel is hidden while empty
+    assert.match(await page.textContent('#conn'), /offline/);
+    assert.ok(!/sample/i.test(await page.textContent('.app')), 'no made-up data');
+    for (const id of ['#pipeline', '#agents', '#log', '#approvals']) assert.match(await page.textContent(id), /Could not load/);
+    assert.equal(await page.locator('.card, .agent, .apr').count(), 0);
+    assert.equal(await page.textContent('#core2'), 'OFFLINE');
     assert.ok(await page.locator('#conn.sample').count());
     assert.equal(await page.textContent('#warLabel'), 'War Mode: unknown');
     assert.ok(await page.locator('#war').isDisabled());
@@ -101,7 +105,9 @@ test('2. all OK -> live rendering', async () => {
   try {
     await page.waitForFunction(() => document.getElementById('conn').classList.contains('live'));
     assert.match(await page.textContent('#conn'), /live/);
-    assert.equal(await page.locator('#agents .agent').count(), 11);
+    assert.equal(await page.locator('#agents .agent').count(), 3);
+    assert.match(await page.textContent('#agents'), /8 more have not run yet/);
+    assert.equal(await page.locator('#nodes .node').count(), 11);
     assert.equal(await page.locator('.tag-sample:visible').count(), 0);
     const counts = await page.locator('#pipeline .stage h3 span').allTextContents();
     assert.deepEqual(counts, ['2', '1', '0']);
@@ -129,6 +135,7 @@ test('3. XSS payloads are inert', async () => {
     await page.waitForFunction(() => document.getElementById('conn').classList.contains('live'));
     await sleep(500);
     assert.equal(await page.evaluate(() => window.__x), undefined);
+    await page.waitForSelector('#rulesPanel:not([hidden])');
     assert.equal(await page.locator('#pipeline img, #rules img, #log img, #agents img, #nodes img').count(), 0);
   } finally { await ctx.close(); }
 });
@@ -319,12 +326,22 @@ test('15. decide failure keeps card and shows error; empty name blocked', async 
   } finally { await ctx.close(); }
 });
 
-test('16. decide never works on sample data', async () => {
-  const { ctx, page, posts } = await setup({ fail: true });
+// Load real data once, then take n8n down.
+async function thenOffline(data) {
+  const env = await setup({ data: live(data) });
+  await liveConn(env.page);
+  await env.page.route('https://ops.hightidewash.net/**', r => r.fulfill({ status: 500, headers: CORS, body: 'err' }));
+  await env.page.evaluate(() => refresh());
+  await env.page.waitForFunction(() => document.getElementById('conn').textContent.includes('unreachable'));
+  return env;
+}
+
+test('16. offline: last real approvals stay visible but cannot be decided', async () => {
+  const { ctx, page, posts } = await thenOffline({ approvals: APR });
   try {
-    await page.waitForFunction(() => document.getElementById('conn').textContent.includes('unreachable'));
     assert.ok(await page.locator('#aprSample').isVisible());
-    assert.match(await page.textContent('#approvals'), /sample data: cannot decide/);
+    assert.match(await page.textContent('#approvals'), /Estimate A/);
+    assert.match(await page.textContent('#approvals'), /offline: cannot decide/);
     assert.ok(await page.locator('#approvals [data-act="ask"]').first().isDisabled());
     assert.equal(posts.filter(p => p.name === 'approvals/decide').length, 0);
   } finally { await ctx.close(); }
@@ -368,28 +385,27 @@ test('18. board drag and drop moves a card', async () => {
   } finally { await ctx.close(); }
 });
 
-test('19. board is read-only on sample data', async () => {
-  const { ctx, page, posts } = await setup({ fail: true });
+test('19. offline: board keeps last real jobs, read-only', async () => {
+  const { ctx, page, posts } = await thenOffline({ pipeline: BOARD });
   try {
-    await page.waitForFunction(() => document.getElementById('conn').textContent.includes('unreachable'));
     await page.click('#viewBoard');
-    assert.match(await page.textContent('#pipeline'), /sample data: cannot move jobs/);
+    assert.match(await page.textContent('#pipeline'), /Job One/);
+    assert.match(await page.textContent('#pipeline'), /offline: cannot move jobs/);
     assert.ok(await page.locator('#pipeline select').first().isDisabled());
     assert.equal(await page.locator('#pipeline [draggable="true"]').count(), 0);
     assert.equal(posts.filter(p => p.name === 'pipeline/move').length, 0);
   } finally { await ctx.close(); }
 });
 
-test('20. report panel renders sample when unreachable, live when available', async () => {
+test('20. report panel says it could not load, renders live when available', async () => {
   const a = await setup({ fail: true });
   try {
     await a.page.waitForFunction(() => document.getElementById('conn').textContent.includes('unreachable'));
     assert.ok(await a.page.locator('#reportView').isHidden());
     await a.page.click('#reportBtn');
     assert.ok(await a.page.locator('#reportView').isVisible());
-    assert.ok(await a.page.locator('#repSample').isVisible());
-    assert.match(await a.page.textContent('#reportView'), /Conductor/);
-    assert.ok(await a.page.locator('#reportView .rbar').count() > 5);
+    assert.match(await a.page.textContent('#reportView'), /Could not load the weekly report/);
+    assert.equal(await a.page.locator('#reportView .rbar').count(), 0);
   } finally { await a.ctx.close(); }
   const report = { week_start: '2026-02-02', week_end: '2026-02-08', runs_by_agent: { Router: { runs: 5, errors: 1 } },
     approvals: { created: 3, approved: 2, rejected: 0, sent: 1, awaiting: 1 }, qa: { pass: 2, fail: 0, not_checked: 1 },
@@ -430,7 +446,7 @@ test('21. phone 390px: no horizontal scroll, tap targets, War Mode and chat reac
   } finally { await ctx.close(); }
 });
 
-test('22. desktop layouts unchanged at 1366x768 and 1920x1080', async () => {
+test('22. desktop layouts fit at 1366x768 and 1920x1080', async () => {
   const { ctx, page } = await setup();
   try {
     await liveConn(page);
@@ -459,7 +475,7 @@ const ETSY = { generated_at: '2026-11-01T09:00:00Z', currency: 'USD',
   recent: [ { order: 'E-2', date: '2026-10-30', total: 45.5, status: 'New' }, { order: 'E-1', date: '2026-10-31', total: 20, status: 'Packed' } ],
   issues: 1 };
 
-test('23. sales view: sample mode is tagged, toggles back, read-only', async () => {
+test('23. sales view offline: says so, no invented orders, toggles back', async () => {
   const { ctx, page, posts } = await setup({ fail: true });
   try {
     await page.waitForFunction(() => document.getElementById('conn').textContent.includes('unreachable'));
@@ -468,12 +484,9 @@ test('23. sales view: sample mode is tagged, toggles back, read-only', async () 
     assert.ok(await page.locator('#salesView').isVisible());
     assert.ok(await page.locator('.main').isHidden());
     assert.equal(await page.getAttribute('#salesBtn', 'aria-pressed'), 'true');
-    await page.waitForSelector('#salesSample');
-    assert.ok(await page.locator('#salesSample').isVisible());
-    assert.match(await page.textContent('#salesView'), /TheLuminousFairy/);
-    assert.ok(await page.locator('#salesView .ship li').count() > 0);
-    assert.ok(await page.locator('#salesView .ship li.over .pill.bad').count() > 0);
-    assert.match(await page.textContent('#etsyStat'), /sample/);
+    await page.waitForFunction(() => /Could not load Etsy sales/.test(document.getElementById('salesView').textContent));
+    assert.equal(await page.locator('#salesView .ship li, #salesView .tile').count(), 0);
+    assert.ok(await page.locator('#etsyStat').isHidden());
     await page.click('#reportBtn');   // switching views is exclusive
     assert.ok(await page.locator('#salesView').isHidden() && await page.locator('#reportView').isVisible());
     await page.click('#salesBtn');
@@ -517,7 +530,7 @@ test('24. sales view: live data, overdue highlight, MIXED currency, polling only
   } finally { await ctx.close(); }
 });
 
-test('25. sales view at 390px: no horizontal scroll; desktop unchanged with view closed', async () => {
+test('25. sales view at 390px: no horizontal scroll; desktop fits with view closed', async () => {
   const { ctx, page } = await setup({ data: live({ etsy: ETSY }) });
   try {
     await page.setViewportSize({ width: 390, height: 800 });
@@ -533,5 +546,25 @@ test('25. sales view at 390px: no horizontal scroll; desktop unchanged with view
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.click('#salesBtn');
     assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= document.documentElement.clientHeight), 'sales view page-scrolls on desktop');
+  } finally { await ctx.close(); }
+});
+
+test('26. chat explains failures and blocks double send', async () => {
+  let status = 404, n = 0;
+  const { ctx, page } = await setup({ handlers: { 'chat:POST': async (route, req, json) => {
+    n++; if (status === 200) { await sleep(500); return json({ reply: 'pong' }); }
+    return route.fulfill({ status, headers: CORS, body: 'x' }); } } });
+  const ask = async (re) => { await page.fill('#chatin', 'hi'); await page.press('#chatin', 'Enter');
+    await page.waitForFunction(r => new RegExp(r).test(document.getElementById('chatlog').textContent), re); };
+  try {
+    await ask('not published'); status = 500; await ask('workflow failed \\(HTTP 500\\)'); status = 401; await ask('signed out');
+    assert.ok(await page.locator('#chathint').isHidden());
+    status = 200; n = 0;
+    await page.fill('#chatin', 'a'); await page.press('#chatin', 'Enter');
+    assert.match(await page.textContent('#chatlog'), /Thinking/);
+    await page.fill('#chatin', 'b'); await page.press('#chatin', 'Enter');
+    await page.waitForFunction(() => /Jarvis: pong/.test(document.getElementById('chatlog').textContent));
+    assert.equal(n, 1); assert.equal(await page.inputValue('#chatin'), 'b', 'second message is kept, not lost');
+    assert.ok(!/Thinking/.test(await page.textContent('#chatlog')));
   } finally { await ctx.close(); }
 });

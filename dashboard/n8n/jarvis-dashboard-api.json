@@ -713,7 +713,7 @@
     },
     "sendBody": true,
     "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 500, system: $('Pick Model').first().json.systemPrompt, messages: [{ role: 'user', content: $('Pick Model').first().json.userContent }] }) }}",
+    "jsonBody": "={{ JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 4000, output_config: { effort: 'low' }, system: $('Pick Model').first().json.systemPrompt, messages: [{ role: 'user', content: $('Pick Model').first().json.userContent }] }) }}",
     "options": {}
    },
    "name": "Anthropic Chat",
@@ -790,7 +790,7 @@
   {
    "parameters": {
     "method": "POST",
-    "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
     "authentication": "genericCredentialType",
     "genericAuthType": "httpHeaderAuth",
     "sendHeaders": true,
@@ -804,7 +804,7 @@
     },
     "sendBody": true,
     "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ systemInstruction: { parts: [{ text: $('Pick Model').first().json.systemPrompt }] }, contents: [{ role: 'user', parts: [{ text: $('Pick Model').first().json.safeContent }] }], generationConfig: { maxOutputTokens: 500 } }) }}",
+    "jsonBody": "={{ JSON.stringify({ systemInstruction: { parts: [{ text: $('Pick Model').first().json.systemPrompt }] }, contents: [{ role: 'user', parts: [{ text: $('Pick Model').first().json.safeContent }] }], generationConfig: { maxOutputTokens: 2048 } }) }}",
     "options": {}
    },
    "name": "Gemini Chat",
