@@ -20,7 +20,7 @@ h1 small{display:block;font-size:10px;letter-spacing:.15em;color:var(--mute);fon
 .hdr-mid{display:flex;gap:32px}
 .badge{padding:3px 10px;border-radius:99px;font-size:11px;border:1px solid var(--line)}
 .badge.live{color:var(--ok);border-color:var(--ok)}.badge.sample{color:var(--warn);border-color:var(--warn)}
-.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,26vw) 1fr minmax(300px,26vw);gap:24px;padding:24px 24px 96px}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,26vw) 1fr minmax(300px,26vw);gap:24px;padding:24px}
 .col{display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
 .col>.panel{flex:0 0 auto}.col>.panel.grow{flex:1 1 0;min-height:0;overflow:auto}
 .panel{position:relative;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:14px}
@@ -29,7 +29,7 @@ h1 small{display:block;font-size:10px;letter-spacing:.15em;color:var(--mute);fon
 .panel h2{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.25em;font-weight:400;color:var(--text);display:flex;justify-content:space-between;align-items:center}
 .panel h2 i{font-style:normal;color:var(--mute);letter-spacing:.1em;font-size:10px}
 .tag-sample,.samp-tag{font-size:9px;color:var(--warn);border:1px dashed var(--warn);padding:1px 5px;letter-spacing:.1em}
-.col>.panel.rules{max-height:24vh;overflow:auto}
+.col>.panel.rules{max-height:20vh;overflow:auto}[hidden]{display:none!important}
 .apr{border:1px solid var(--line);padding:5px 8px;margin-top:5px;font-size:11px}
 .apr b{display:block;font-weight:500;overflow-wrap:anywhere}.apr .meta{color:var(--mute);font-size:10px;display:flex;justify-content:space-between;gap:6px}
 .apr p{margin:3px 0 0;color:var(--mute);font-size:10px;overflow-wrap:anywhere}
@@ -53,8 +53,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;p
 .war-btn:focus-visible,#chatform button:focus-visible,#chatin:focus-visible,.apr:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .war-btn.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px var(--accent) inset}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-#reactor{height:min(62vh,100%);max-width:100%;aspect-ratio:1;overflow:visible}
+.center{align-items:center}
+#reactor{flex:none;height:38vh;max-width:100%;aspect-ratio:1;overflow:visible}
 .ring{fill:none;stroke:var(--accent);stroke-opacity:.5}
 .spin{transform-origin:200px 200px;animation:spin 24s linear infinite}.spin2{animation-duration:40s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -62,17 +62,15 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;p
 .node circle{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
 .node.active circle{stroke:var(--ok);fill:color-mix(in srgb,var(--ok) 30%,var(--bg))}.node.waiting circle{stroke:var(--amber)}.node.error circle{stroke:var(--bad)}
 #core1{font:bold 13px var(--mono);fill:var(--accent);text-anchor:middle;letter-spacing:.1em}
-.wave{display:flex;gap:3px;align-items:center;height:30px}.wave i{width:3px;background:var(--accent);animation:w 1.1s ease-in-out infinite}
-@keyframes w{50%{height:100%}}
-.chatbar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px}
-.chatlog{max-width:640px;margin:0 auto 6px;max-height:110px;overflow:auto;font-size:11px;background:color-mix(in srgb,var(--bg) 80%,transparent)}
-.chatlog .me{color:var(--accent)}.chatlog .jv{color:var(--amber)}
-.chatbar form{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:5px 6px;background:var(--panel)}
+.p-chat{width:100%;flex:1 1 0!important;min-height:0;display:flex;flex-direction:column}
+.chatlog{flex:1;min-height:0;overflow:auto;font-size:13px;margin-bottom:10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.chatlog>div{padding:3px 0}.chatlog .me{color:var(--accent)}.chatlog .jv{color:var(--text)}.chatlog .wait{color:var(--mute)}
+#chatform{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:5px 6px;background:var(--panel)}
 .orb{width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#ffe2a8,var(--amber) 55%,#a35a00);box-shadow:0 0 12px var(--amber);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 24px var(--amber)}}
-.chatbar input{flex:1;background:none;border:0;color:var(--text);font:inherit;font-size:13px;letter-spacing:.1em;outline:none;min-width:0;text-transform:uppercase}
-.chatbar input::placeholder{color:var(--mute)}
-.chatbar button{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:6px 14px;font:inherit;letter-spacing:.15em;cursor:pointer}
+#chatform input{flex:1;background:none;border:0;color:var(--text);font:inherit;font-size:13px;outline:none;min-width:0}
+#chatform input::placeholder{color:var(--mute)}
+#chatform button{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:6px 14px;font:inherit;letter-spacing:.15em;cursor:pointer}
 .hdr-r{display:flex;gap:10px;align-items:center}
 .btn,.seg button{background:none;border:1px solid var(--line);color:var(--text);font:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;cursor:pointer}
 .btn:disabled,.seg button:disabled{opacity:.45;cursor:not-allowed}
@@ -94,7 +92,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;p
 .bcard[draggable="true"]{cursor:grab}.bcard.busy{opacity:.5}
 .bcard b{display:block;font-weight:500;overflow-wrap:anywhere}.bcard>span{color:var(--mute)}
 .mv{display:block;margin-top:3px;font-size:10px;color:var(--mute)}.mv select{width:100%;margin-top:2px}
-.reportview{flex:1;min-height:0;overflow:auto;padding:24px 24px 96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start}
+.reportview{flex:1;min-height:0;overflow:auto;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start}
 .reportview[hidden],.main[hidden]{display:none}
 .reportview .wide{grid-column:1/-1}
 .rbar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:11px}
@@ -120,20 +118,18 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;p
  .app{height:auto;min-height:100vh}
  header{flex-wrap:wrap;padding:10px 16px}
  .hdr-mid{gap:16px}
- .main{display:flex;flex-direction:column;gap:16px;padding:16px 16px 190px;flex:none;min-height:0}
- .col{display:contents}.col.center{display:flex;order:5;gap:12px}
+ .main{display:flex;flex-direction:column;gap:16px;padding:16px;flex:none;min-height:0}
+ .col{display:contents}#reactor{display:none}.col>.panel.p-chat{order:0;flex:none!important}.chatlog{max-height:40vh}
  .col>.panel,.col>.panel.grow,.col>.panel.shrink,.col>.panel.rules{flex:none;max-height:none;overflow:visible;min-height:0}
  .p-war{order:1}.p-approvals{order:2}.p-pipeline{order:3}.p-agents{order:4}.p-rules{order:6}.p-log{order:7}
- #reactor{height:auto;width:min(100%,360px)}
  #approvals,#pipeline,#rules{overflow-x:auto}
  .log{max-height:40vh}
  .board{flex-direction:column;overflow-x:visible}.bcol{flex:none}
- .btn,.seg button,.war-btn,.chatbar button,#decidedBy,.mv select{min-height:40px;font-size:12px}
+ .btn,.seg button,.war-btn,#chatform button,#decidedBy,.mv select{min-height:40px;font-size:12px}
  .btn,.seg button{padding:6px 12px}
- .chatbar input{min-height:40px;font-size:16px}
- .chatbar{padding:8px 12px}
+ #chatform input{min-height:40px;font-size:16px}
  .apr,.bcard{font-size:12px}
- .reportview{display:block;padding:16px 16px 190px}.reportview>.panel{margin-bottom:16px}
+ .reportview{display:block;padding:16px}.reportview>.panel{margin-bottom:16px}
  .rbar .lbl{flex-basis:80px}
  .hdr-r{flex-wrap:wrap}
 }
@@ -143,22 +139,21 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;p
 <canvas id="sea"></canvas>
 <div class="app">
   <header>
-    <h1>JARVIS<small>High Tide Ops · just a rather very intelligent system</small></h1>
+    <h1>JARVIS<small>High Tide Wash operations</small></h1>
     <div class="hdr-mid">
-      <div class="stat">System status<b id="sysstat">OPTIMAL</b></div>
       <div class="stat">Local time<b id="clock">--:--:--</b></div>
     </div>
-    <div class="hdr-r"><span class="stat etsycnt" id="etsyStat" title="Etsy orders to ship">Etsy to ship<b id="etsyCnt">-</b></span><button class="btn" id="salesBtn" type="button" aria-pressed="false">Sales</button><button class="btn" id="reportBtn" type="button" aria-pressed="false">Report</button><span id="conn" class="badge sample" role="status" aria-live="polite">sample data</span></div>
+    <div class="hdr-r"><span class="stat etsycnt" id="etsyStat" hidden title="Etsy orders to ship">Etsy to ship<b id="etsyCnt">-</b></span><button class="btn" id="salesBtn" type="button" aria-pressed="false">Etsy sales</button><button class="btn" id="reportBtn" type="button" aria-pressed="false">Report</button><span id="conn" class="badge sample" role="status" aria-live="polite">connecting…</span></div>
   </header>
   <div class="main">
     <div class="col">
-      <section class="panel grow p-pipeline"><h2>PIPELINE <i>JOBS <span class="tag-sample" data-for="pipeline" hidden>SAMPLE</span></i></h2>
-        <div class="seg" role="group" aria-label="Jobs view"><button type="button" id="viewList" aria-pressed="true">Pipeline list</button><button type="button" id="viewBoard" aria-pressed="false">Board</button></div>
-        <div class="msg" id="boardMsg" role="status" aria-live="polite"></div><div id="pipeline"></div></section>
-      <section class="panel rules p-rules"><h2>ESTIMATE RULES <i><span class="tag-sample" data-for="rules" hidden>SAMPLE</span></i></h2><div id="rules"></div></section>
-      <section class="panel grow p-approvals"><h2>APPROVALS <i><span class="cnt" id="aprCount">0</span> <span class="samp-tag" id="aprSample" hidden>SAMPLE</span></i></h2>
+      <section class="panel grow p-approvals"><h2>APPROVALS <i><span class="cnt" id="aprCount">0</span> <span class="samp-tag" id="aprSample" hidden>OFFLINE</span></i></h2>
         <label class="aprby">Decided by <input id="decidedBy" maxlength="60" autocomplete="name" placeholder="your name"></label>
         <div class="msg" id="aprMsg" role="status" aria-live="polite"></div><div id="approvals" role="region" aria-label="Approvals" tabindex="0"></div></section>
+      <section class="panel grow p-pipeline"><h2>PIPELINE <i>JOBS <span class="tag-sample" data-for="pipeline" hidden>OFFLINE</span></i></h2>
+        <div class="seg" role="group" aria-label="Jobs view"><button type="button" id="viewList" aria-pressed="true">Pipeline list</button><button type="button" id="viewBoard" aria-pressed="false">Board</button></div>
+        <div class="msg" id="boardMsg" role="status" aria-live="polite"></div><div id="pipeline"></div></section>
+      <section class="panel rules p-rules" id="rulesPanel" hidden><h2>ESTIMATE RULES <i><span class="tag-sample" data-for="rules" hidden>OFFLINE</span></i></h2><div id="rules"></div></section>
     </div>
     <div class="col center">
       <svg id="reactor" viewBox="-40 -10 480 420" role="img" aria-label="Agent reactor">
@@ -169,70 +164,33 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;p
         <text id="core1" x="200" y="196">CORE</text><text id="core2" class="core" x="200" y="212" style="font:bold 11px var(--mono);fill:var(--accent);text-anchor:middle;letter-spacing:.1em">ACTIVE</text>
         <g id="nodes"></g>
       </svg>
-      <div class="wave" id="wave"></div>
+      <section class="panel p-chat"><h2>CHAT</h2>
+        <div class="chatlog" id="chatlog" role="log" aria-live="polite" aria-label="Chat messages"><div class="empty" id="chathint">Ask how many jobs are open or what the agents did last. To queue a post, type /post facebook and a topic.</div></div>
+        <form id="chatform"><div class="orb" aria-hidden="true"></div><input id="chatin" aria-label="Message to Jarvis" placeholder="Ask Jarvis" maxlength="2000" autocomplete="off"><button type="submit" id="chatsend" aria-label="Send message">SEND</button></form></section>
     </div>
     <div class="col">
-      <section class="panel shrink p-agents"><h2>AGENTS <i><span class="tag-sample" data-for="agents" hidden>SAMPLE</span></i></h2><div id="agents"></div></section>
-      <section class="panel p-war"><h2>DEFENSE SYSTEMS <i>WAR MODE</i></h2>
+      <section class="panel shrink p-agents"><h2>AGENTS <i><span class="tag-sample" data-for="agents" hidden>OFFLINE</span></i></h2><div id="agents"></div></section>
+      <section class="panel p-war"><h2>WAR MODE</h2>
         <button class="war-btn" id="war" type="button"><span id="warLabel">War Mode: off</span><span aria-hidden="true">⏻</span></button>
-        <div style="color:var(--mute);font-size:10px;margin-top:6px">Stored in Notion System Flags via n8n.</div></section>
-      <section class="panel grow p-log"><h2>ACTIVITY LOG <i>RT-LOG <span class="tag-sample" data-for="log" hidden>SAMPLE</span></i></h2><div class="log" id="log" role="log" aria-live="polite" aria-label="Activity log" tabindex="0"></div></section>
+        <div style="color:var(--mute);font-size:10px;margin-top:6px">When on, only emergencies interrupt you. Everything else waits for the daily brief.</div></section>
+      <section class="panel grow p-log"><h2>ACTIVITY LOG <i><span class="tag-sample" data-for="log" hidden>OFFLINE</span></i></h2><div class="log" id="log" role="log" aria-live="polite" aria-label="Activity log" tabindex="0"></div></section>
     </div>
   </div>
   <main class="reportview" id="reportView" hidden aria-label="Weekly report"></main>
   <main class="reportview" id="salesView" hidden aria-label="Etsy sales, TheLuminousFairy"></main>
 </div>
-<div class="chatbar">
-  <div class="chatlog" id="chatlog" role="log" aria-live="polite" aria-label="Chat messages"></div>
-  <form id="chatform"><div class="orb" aria-hidden="true"></div><input id="chatin" aria-label="Command for Jarvis" placeholder="Awaiting command…" autocomplete="off"><button type="submit" aria-label="Send message">SEND</button></form>
-</div>
-
 <script src="config.js"></script>
 <script>
 const C = window.JARVIS_CONFIG;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-// ---- SAMPLE DATA (fallback only; clearly tagged in the UI) ----
-const SAMPLE = {
-  pipeline: { stages: [
-    { name:"Booked", cards:[{title:"Sample: Dana R.", sub:"Interior Cleaning · 2026-11-03"}] },
-    { name:"In Progress", cards:[{title:"Sample: Lee Family", sub:"Interior Cleaning"}] },
-    { name:"Awaiting Invoice", cards:[{title:"Sample: M. Ortiz", sub:"Interior Cleaning"}] },
-    { name:"Flagged", cards:[] },
-    { name:"Paid", cards:[] } ] },
-  agents: [
-    {name:"Conductor",status:"active",detail:"Sequencing handoffs (sample)"},
-    {name:"Router",status:"active",detail:"Classifying inbound (sample)"},
-    {name:"Estimator",status:"waiting",detail:"Needs pricing inputs (sample)"},
-    {name:"QA",status:"idle",detail:"—"},
-    {name:"Marketer",status:"idle",detail:"Phase 2"},
-    {name:"Shield/Ops",status:"active",detail:"Watching flags & budget (sample)"} ],
-  rules: [],  // intentionally empty: real rows live in Notion Estimate Rules DB
-  warMode: { enabled:false },
-  log: [ {t:"--:--:--", text:"Sample entry: Router classified inbound lead"}, {t:"--:--:--", text:"Sample entry: Estimate draft awaiting approval"} ],
-};
-SAMPLE.approvals = [
-  {id:"s1",title:"Sample: Estimate for Dana R.",agent:"Estimator",type:"Estimate",qa:"Pass",related_job:"Sample job",created:"",preview:"Sample draft text, not real data."},
-  {id:"s2",title:"Sample: Reply to inbound lead",agent:"Support",type:"Reply",qa:"Not checked",related_job:"",created:"",preview:"Sample draft reply awaiting review."} ];
-SAMPLE.weeklyReport = { week_start:"2026-01-05", week_end:"2026-01-11", generated_at:"",
-  runs_by_agent:{ Conductor:{runs:42,errors:1}, Router:{runs:30,errors:0}, Estimator:{runs:12,errors:2}, QA:{runs:9,errors:0} },
-  approvals:{created:12,approved:7,rejected:2,sent:6,awaiting:3},
-  qa:{pass:8,fail:1,not_checked:3},
-  jobs:{by_status:{"Booked":4,"In Progress":2,"Awaiting Invoice":3,"Paid":5,"Flagged":1},flagged:1} };
-SAMPLE.etsySales = { generated_at:"", currency:"USD",
-  totals:{ orders_7d:9, revenue_7d:312.5, orders_30d:34, revenue_30d:1184.75, avg_order_30d:34.85 },
-  by_status:{ New:3, Packed:2, Shipped:6, Delivered:21, Issue:1 },
-  to_ship:[ {order:"SAMPLE-1001",buyer_first_name:"Sample Ana",items:"Sample: 2 x Luminous Candle",ship_by:"2026-10-30",overdue:true},
-            {order:"SAMPLE-1002",buyer_first_name:"Sample Ben",items:"Sample: 1 x Fairy Light Set",ship_by:"2026-11-03",overdue:false},
-            {order:"SAMPLE-1003",buyer_first_name:"Sample Cy",items:"Sample: 3 x Glow Charm",ship_by:"2026-11-04",overdue:false} ],
-  recent:[ {order:"SAMPLE-1003",date:"2026-10-31",total:48.2,status:"New"}, {order:"SAMPLE-1002",date:"2026-10-30",total:27,status:"Packed"},
-           {order:"SAMPLE-0999",date:"2026-10-28",total:64.5,status:"Shipped"}, {order:"SAMPLE-0990",date:"2026-10-25",total:19.99,status:"Delivered"} ],
-  issues:1 };
+// Nothing here is made up: a panel whose endpoint fails keeps its last real data (tagged OFFLINE), or says it could not load.
+const OFFLINE = what => `<div class="empty">Could not load ${what}. Trying again every ${Math.round(C.POLL_MS/1000)} seconds.</div>`;
 const BOARD_COLS = ["Booked","In Progress","Awaiting Invoice","Paid","Flagged"];
 const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
 const AGENT_ORDER = ["Conductor","Router","Estimator","Marketer","Builder","Support","QA","Engineer","Researcher","Developer","Shield/Ops"];
-const state = { live:{}, war:false, pending:false, warKnown:false, warSeq:0,
+const state = { live:{}, last:{}, war:false, pending:false, warKnown:false, warSeq:0,
   pipe:{stages:[]}, pipeSample:true, view:(store.get("jarvis.view")==="board"?"board":"list"), moving:new Set(), boardFocus:null, lastPipe:null,
   apr:{rows:[], sample:true, confirm:null, pending:null, err:{}, last:null, focus:null} };
 
@@ -249,15 +207,16 @@ async function call(key, body, timeoutMs){
     return await r.json();
   } finally { clearTimeout(t); }
 }
-async function load(key, sample){
-  try { const d = await call(key); state.live[key]=true; return d; }
-  catch(e){ state.live[key]=false; return sample; }
+async function load(key){   // resolves to live data, else the last good data, else null
+  try { const d = await call(key); state.live[key]=true; state.last[key]=d; return d; }
+  catch(e){ state.live[key]=false; return state.last[key] ?? null; }
 }
 function markSample(){
   document.querySelectorAll(".tag-sample").forEach(el=> el.hidden = !!state.live[el.dataset.for]);
-  const any = Object.values(state.live).some(Boolean), all = Object.values(state.live).every(Boolean);
-  const c = $("conn"); c.className = "badge " + (all ? "live":"sample");
-  c.textContent = all ? "live · n8n" : any ? "partial · some sample data" : "sample data (n8n unreachable)";
+  const v = Object.values(state.live), down = v.filter(x=>!x).length;
+  if(!state.war) $("core2").textContent = down===v.length ? "OFFLINE" : "ACTIVE";
+  const c = $("conn"); c.className = "badge " + (down ? "sample":"live");
+  c.textContent = !down ? "live" : down<v.length ? `partial · ${down} not loading` : "offline (n8n unreachable)";
 }
 
 function renderPipeline(d, isSample){
@@ -267,7 +226,7 @@ function renderPipeline(d, isSample){
 function drawPipeline(){
   const board = state.view==="board";
   $("viewList").setAttribute("aria-pressed", String(!board)); $("viewBoard").setAttribute("aria-pressed", String(board));
-  const html = board ? boardHtml() : listHtml();
+  const html = state.pipeSample && !state.last.pipeline ? OFFLINE("jobs") : board ? boardHtml() : listHtml();
   if(html===state.lastPipe) return; state.lastPipe = html; $("pipeline").innerHTML = html;
   if(state.boardFocus){ const el=document.querySelector('#pipeline select[data-id="'+CSS.escape(state.boardFocus)+'"]'); if(el) el.focus(); state.boardFocus=null; }
 }
@@ -280,7 +239,7 @@ function listHtml(){
 function boardHtml(){
   const st=state.pipe.stages, by={}; st.forEach(s=>{ by[s.name]=s.cards||[]; });
   const cols = BOARD_COLS.concat(st.map(s=>s.name).filter(n=>!BOARD_COLS.includes(n) && (by[n]||[]).length));
-  const note = state.pipeSample ? `<div class="aprnote">sample data: cannot move jobs</div>` : "";
+  const note = state.pipeSample ? `<div class="aprnote">offline: cannot move jobs</div>` : "";
   return note + `<div class="board">` + cols.map(n=>{
     const cards=by[n]||[];
     return `<div class="bcol" data-stage="${esc(n)}" role="group" aria-label="${esc(n)}, ${cards.length} jobs"><h3>${esc(n)}<span>${cards.length}</span></h3>${
@@ -321,16 +280,19 @@ $("pipeline").addEventListener("drop", e=>{ const c=e.target.closest&&e.target.c
 function renderAgents(list){
   const by = Object.fromEntries((list||[]).map(a=>[a.name,a]));
   const rows = AGENT_ORDER.map(n=>({n, a: by[n]||{status:"idle",detail:"no data"}}));
-  $("agents").innerHTML = rows.map(({n,a})=>`<div class="agent ${esc(a.status)}"><div><b><span class="dot"></span>${n}</b><p>${esc(a.detail)}</p></div><span class="st">${esc(a.status)}</span></div>`).join("");
+  const quiet = r => !by[r.n] || /^no (data|activity yet)$/i.test(String(r.a.detail||"")), ran = rows.filter(r=>!quiet(r)), rest = rows.length-ran.length;
+  $("agents").innerHTML = !list ? OFFLINE("agents") : (rest ? `<div class="msg">${ran.length?`${rest} more have not run yet`:"No agent has run yet"}</div>` : "") + ran.map(({n,a})=>`<div class="agent ${esc(a.status)}"><div><b><span class="dot"></span>${n}</b><p>${esc(a.detail)}</p></div><span class="st">${esc(a.status)}</span></div>`).join("");
   const N = rows.length;
   $("nodes").innerHTML = rows.map(({n,a},i)=>{const ang=(i/N)*Math.PI*2-Math.PI/2,c=Math.cos(ang),s=Math.sin(ang),x=200+150*c,y=200+150*s,lx=200+188*c,ly=200+188*s+3;
     return `<g class="node ${esc(a.status)}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+3}" style="font-size:8px">${esc(n.slice(0,3).toUpperCase())}</text><text x="${lx}" y="${ly}" style="fill:var(--mute);font-size:8px;text-anchor:${c>0.3?"start":c<-0.3?"end":"middle"}">${esc(n.toUpperCase())}</text></g>`}).join("");
 }
 let lastLog = null;
-function renderLog(rows){ const h=(Array.isArray(rows)?rows:[]).map(r=>`<div><em>[${esc(r.t)}]</em>${esc(r.text)}</div>`).join(""); if(h===lastLog) return; lastLog=h; $("log").innerHTML=h; $("log").scrollTop=1e9; }
+function renderLog(rows){ const h=!rows ? OFFLINE("activity") : (Array.isArray(rows)?rows:[]).map(r=>`<div><em>[${esc(r.t)}]</em>${esc(r.text)}</div>`).join(""); if(h===lastLog) return; lastLog=h; $("log").innerHTML=h; $("log").scrollTop=1e9; }
 function renderRules(rows){
+  if(!rows){ $("rules").innerHTML = OFFLINE("estimate rules"); return; }
   if(!Array.isArray(rows)) rows=[];
-  if( !rows.length){
+  $("rulesPanel").hidden = !rows.length;   // the Notion table is empty until rates are entered
+  if(!rows.length){
     $("rules").innerHTML = `<div class="empty">No estimate rules yet. Add rows in the Notion Estimate Rules database and they will appear here.</div>`; return; }
   $("rules").innerHTML = `<table><thead><tr><th>Service</th><th>Category</th><th>Base</th><th>Unit</th><th>Min</th><th>Notes</th></tr></thead><tbody>${
     rows.map(r=>`<tr><td>${esc(r.service)}</td><td>${esc(r.category)}</td><td>${r.base!==""?"$"+esc(r.base):""}</td><td>${esc(r.unit)}</td><td>${r.min!==""?"$"+esc(r.min):""}</td><td>${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
@@ -341,7 +303,7 @@ function renderApprovals(rows, isSample){
 function drawApprovals(){
   const A = state.apr, rows = A.rows, by = $("decidedBy").value.trim();
   $("aprCount").textContent = rows.length; $("aprSample").hidden = !A.sample;
-  const html = !rows.length ? `<div class="empty">Nothing waiting</div>` : rows.map(r=>{
+  const html = A.sample && !state.last.approvals ? OFFLINE("approvals") : !rows.length ? `<div class="empty">Nothing waiting</div>` : rows.map(r=>{
     const id = String(r.id ?? ""), q = String(r.qa||"Not checked"), cls = q==="Pass"?"pass":q==="Fail"?"fail":"";
     const busy = A.pending!==null, off = A.sample || busy || !id ? " disabled" : "";
     let act;
@@ -351,7 +313,7 @@ function drawApprovals(){
     } else {
       act = `<div class="apract"><button type="button" class="btn go" data-act="ask" data-d="approve" data-id="${esc(id)}"${off}>Approve</button><button type="button" class="btn no" data-act="ask" data-d="reject" data-id="${esc(id)}"${off}>Reject</button>${A.pending===id?"<span>Saving…</span>":""}</div>`;
     }
-    if(A.sample) act += `<div class="aprnote">sample data: cannot decide</div>`;
+    if(A.sample) act += `<div class="aprnote">offline: cannot decide</div>`;
     if(A.err[id]) act += `<div class="aprerr" role="alert">${esc(A.err[id])}</div>`;
     return `<div class="apr" tabindex="0" role="group" aria-label="${esc(r.title)}"><b>${esc(r.title)}</b><div class="meta"><span>${esc(r.agent)} · ${esc(r.type)}${r.related_job?" · "+esc(r.related_job):""}</span><span class="chip ${cls}">QA ${esc(q)}</span></div>${r.preview?`<p>${esc(r.preview)}</p>`:""}${act}</div>`}).join("");
   if(html===A.last) return; A.last = html; $("approvals").innerHTML = html;
@@ -375,7 +337,7 @@ $("decidedBy").addEventListener("input", ()=>{ store.set("jarvis.decidedBy", $("
 $("approvals").addEventListener("click", e=>{
   const b = e.target.closest && e.target.closest("button[data-act]"); if(!b || b.disabled) return;
   const A = state.apr, id = b.dataset.id, act = b.dataset.act;
-  if(A.sample){ $("aprMsg").textContent = "sample data: cannot decide"; return; }
+  if(A.sample){ $("aprMsg").textContent = "offline: cannot decide"; return; }
   if(act==="ask"){
     if(A.pending!==null) return;
     delete A.err[id];
@@ -394,7 +356,8 @@ function bar(label, n, max, errs){
   return `<div class="rbar"><span class="lbl">${esc(label)}</span><span class="trk" aria-hidden="true"><i style="width:${Math.max(0,w-ew)}%"></i>${ew?`<i class="e" style="width:${ew}%"></i>`:""}</span><span class="num">${esc(n)}${errs!==undefined?" / "+esc(errs)+" err":""}</span></div>`;
 }
 function renderReport(d, isSample){
-  const r = d && typeof d==="object" ? d : {}, tag = isSample ? ` <span class="samp-tag" id="repSample">SAMPLE</span>` : "";
+  if(!d){ $("reportView").innerHTML = `<section class="panel wide"><h2>WEEKLY REPORT</h2>${OFFLINE("the weekly report")}</section>`; return; }
+  const r = d && typeof d==="object" ? d : {}, tag = isSample ? ` <span class="samp-tag" id="repSample">OFFLINE</span>` : "";
   const obj = o => (o && typeof o==="object") ? o : {}, num = v => Number(v)||0;
   const agents = Object.entries(obj(r.runs_by_agent)), maxRuns = Math.max(1,...agents.map(([,v])=>num(obj(v).runs)));
   const ap = obj(r.approvals), apKeys = ["created","approved","rejected","sent","awaiting"], apMax = Math.max(1,...apKeys.map(k=>num(ap[k])));
@@ -411,7 +374,7 @@ function renderReport(d, isSample){
 function showView(v){
   $("reportView").hidden = v!=="report"; $("salesView").hidden = v!=="sales"; document.querySelector(".main").hidden = !!v;
   $("reportBtn").setAttribute("aria-pressed", String(v==="report")); $("reportBtn").textContent = v==="report" ? "Dashboard" : "Report";
-  $("salesBtn").setAttribute("aria-pressed", String(v==="sales")); $("salesBtn").textContent = v==="sales" ? "Dashboard" : "Sales";
+  $("salesBtn").setAttribute("aria-pressed", String(v==="sales")); $("salesBtn").textContent = v==="sales" ? "Dashboard" : "Etsy sales";
   if(v==="sales") refreshSales();
 }
 function setReportOpen(on){ showView(on ? "report" : null); }
@@ -426,16 +389,18 @@ function money(v, cur){
   return n.toFixed(2);
 }
 function renderSales(d, isSample){
+  $("etsyStat").hidden = !d;
+  if(!d){ $("salesView").innerHTML = `<section class="panel wide"><h2>ETSY SALES <i>TheLuminousFairy</i></h2>${OFFLINE("Etsy sales")}</section>`; return; }
   const obj = o => (o && typeof o==="object" && !Array.isArray(o)) ? o : {}, arr = a => Array.isArray(a) ? a : [];
   const r = obj(d), t = obj(r.totals), bs = obj(r.by_status), cur = r.currency ? String(r.currency) : "";
   const mixed = cur==="MIXED", m = v => money(v, cur), cnt = v => Number(v)||0;
   const ship = arr(r.to_ship).slice().sort((a,b)=> (b&&b.overdue?1:0)-(a&&a.overdue?1:0));
   const issues = Array.isArray(r.issues) ? r.issues.length : cnt(r.issues);
-  const tag = isSample ? ` <span class="samp-tag" id="salesSample">SAMPLE</span>` : "";
+  const tag = isSample ? ` <span class="samp-tag" id="salesSample">OFFLINE</span>` : "";
   const tile = (l,v) => `<div class="tile">${l}<b>${esc(v)}</b></div>`;
   const items = x => Array.isArray(x) ? x.join(", ") : x;
-  $("etsyCnt").innerHTML = esc(ship.length) + (isSample ? ` <small>sample</small>` : "");
-  $("etsyStat").title = "Etsy orders to ship" + (isSample ? " (sample data)" : "");
+  $("etsyCnt").innerHTML = esc(ship.length) + (isSample ? ` <small>offline</small>` : "");
+  $("etsyStat").title = "Etsy orders to ship" + (isSample ? " (offline, last known)" : "");
   $("salesView").innerHTML =
    `<section class="panel wide"><h2>ETSY SALES <i>TheLuminousFairy${tag}</i></h2><div class="tiles">`+
      tile("Orders 7d",cnt(t.orders_7d))+tile("Revenue 7d",m(t.revenue_7d))+tile("Orders 30d",cnt(t.orders_30d))+tile("Revenue 30d",m(t.revenue_30d))+tile("Avg order 30d",m(t.avg_order_30d))+tile("Issues",issues)+
@@ -450,27 +415,22 @@ function renderSales(d, isSample){
 let salesBusy = false;
 async function refreshSales(){
   if(salesBusy) return; salesBusy = true;
-  try{ let d, s = false; try{ d = await call("etsySales"); }catch(e){ d = SAMPLE.etsySales; s = true; } renderSales(d, s); }
+  try{ let d, s = false; try{ d = state.last.etsySales = await call("etsySales"); }catch(e){ d = state.last.etsySales ?? null; s = true; } renderSales(d, s); }
   finally{ salesBusy = false; }
 }
 
 function setWar(on){
   state.war = on; if(typeof reduce!=="undefined" && reduce) requestAnimationFrame(frame); document.body.classList.toggle("war", on);
   $("war").classList.toggle("on", on); $("war").setAttribute("aria-pressed", String(on)); $("warLabel").textContent = "War Mode: " + (on?"ON":"off");
-  $("core1").textContent = on?"WAR":"CORE"; $("core2").textContent = on?"MODE":"ACTIVE"; $("sysstat").textContent = on?"ALERT":"OPTIMAL";
+  $("core1").textContent = on?"WAR":"CORE"; $("core2").textContent = on?"MODE":"ACTIVE";
 }
 
 async function refresh(){
   const seq = state.warSeq;
-  const [p,a,r,w,lg] = await Promise.all([
-    load("pipeline",SAMPLE.pipeline), load("agents",SAMPLE.agents),
-    load("rules",SAMPLE.rules), load("warMode",null), load("log",SAMPLE.log)]);
-  let ap, aprSample = false, wr, wrSample = false;
-  try { ap = await call("approvals"); } catch(e){ ap = SAMPLE.approvals; aprSample = true; }
-  try { wr = await call("weeklyReport"); } catch(e){ wr = SAMPLE.weeklyReport; wrSample = true; }
-  renderApprovals(ap, aprSample); renderReport(wr, wrSample);
+  const [p,a,r,w,lg,ap,wr] = await Promise.all(["pipeline","agents","rules","warMode","log","approvals","weeklyReport"].map(load));
+  renderApprovals(ap, !state.live.approvals); renderReport(wr, !state.live.weeklyReport);
   renderPipeline(p, !state.live.pipeline); renderAgents(a); renderRules(r); renderLog(lg);
-  if(w && typeof w.enabled==="boolean"){ if(!state.pending && seq===state.warSeq){ state.warKnown=true; setWar(w.enabled); } }
+  if(state.live.warMode && w && typeof w.enabled==="boolean"){ if(!state.pending && seq===state.warSeq){ state.warKnown=true; setWar(w.enabled); } }
   else if(!state.warKnown){ $("warLabel").textContent="War Mode: unknown"; $("war").removeAttribute("aria-pressed"); }
   $("war").disabled = !state.warKnown || state.pending;
   markSample();
@@ -487,13 +447,24 @@ $("war").addEventListener("click", async ()=>{
 
 function log(who, text){
   const d = document.createElement("div"); d.className=who; d.textContent=(who==="me"?"You: ":"Jarvis: ")+text;
-  $("chatlog").appendChild(d); $("chatlog").scrollTop = 1e9;
+  $("chathint").hidden = true; $("chatlog").appendChild(d); $("chatlog").scrollTop = 1e9; return d;
 }
+function chatError(e){
+  const m = String(e && e.message || "");
+  if(e && e.name==="AbortError") return "No reply after "+Math.round(C.CHAT_TIMEOUT_MS/1000)+" seconds. The message may still have been processed, so check before resending.";
+  if(/^HTTP (401|403)$/.test(m)) return "You are signed out. Reload the page and sign in again ("+m+").";
+  if(m==="HTTP 404") return "Chat is switched off in n8n: the Dashboard API workflow is not published (HTTP 404).";
+  if(/^HTTP /.test(m)) return "The chat workflow failed ("+m+"). Open n8n, Executions, to see which step stopped.";
+  return "No reply received: n8n could not be reached, or your sign-in expired. Reload the page and try again.";
+}
+let chatBusy = false;
 $("chatform").addEventListener("submit", async e=>{
-  e.preventDefault(); const q = $("chatin").value.trim(); if(!q) return;
-  $("chatin").value=""; log("me",q);
-  try { const r = await call("chat",{message:q}, C.CHAT_TIMEOUT_MS); log("jv", r.reply || JSON.stringify(r)); }
-  catch(err){ log("jv","No reply received (n8n unreachable or slow). The message may still have been processed, so check before resending."); }
+  e.preventDefault(); const q = $("chatin").value.trim(); if(!q || chatBusy) return;
+  chatBusy = true; $("chatsend").disabled = true; $("chatin").value=""; log("me",q);
+  const wait = log("jv","Thinking…"); wait.classList.add("wait");
+  try { const r = await call("chat",{message:q}, C.CHAT_TIMEOUT_MS); wait.remove(); log("jv", (r && r.reply) || "The workflow answered without a reply. Check its last execution in n8n."); }
+  catch(err){ wait.remove(); log("jv", chatError(err)); }
+  finally { chatBusy = false; $("chatsend").disabled = false; $("chatin").focus(); }
 });
 
 // ---- Sea background: layered shoreline waves; storm + foam in War Mode ----
@@ -521,7 +492,6 @@ function frame(){
 }
 frame();
 
-$("wave").innerHTML = Array.from({length:14},(_,i)=>`<i style="animation-delay:${(i*0.09).toFixed(2)}s;height:${8+(i*7)%22}px"></i>`).join("");
 setInterval(()=>{ $("clock").textContent = new Date().toLocaleTimeString([], {hour12:false}); },1000);
 refresh(); refreshSales(); setInterval(()=>{ if(!document.hidden) refresh(); }, C.POLL_MS);
 </script>

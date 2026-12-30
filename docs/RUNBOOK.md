@@ -155,8 +155,8 @@ Header badge:
 | Badge | Meaning | Do |
 |---|---|---|
 | `live · n8n` | All panels loaded from n8n | Nothing |
-| `partial · some sample data` | At least one endpoint failed | Look for panels tagged SAMPLE; check that workflow |
-| `sample data (n8n unreachable)` | Every endpoint failed | Go to section 6, "n8n down" |
+| `partial · N not loading` | At least one endpoint failed | Look for panels tagged OFFLINE; check that workflow |
+| `offline (n8n unreachable)` | Every endpoint failed | Go to section 6, "n8n down" |
 
 Panels: Pipeline (jobs by stage, from the Pipeline DB), Estimate Rules (empty until the Notion DB has rows),
 Agents, Activity Log (newest last), War Mode toggle (`War Mode: unknown` means the flag could not be read and the
@@ -166,8 +166,8 @@ Agent states: **active** = latest Activity Log row is Thinking/Working; **idle**
 **waiting** = blocked on input (for example Estimator needs pricing inputs); **error** = latest row is Error,
 open that run in n8n -> Executions.
 
-A **SAMPLE** tag (dashed amber) on a panel means that panel is showing fake demo data, not your business. Never
-act on it. Steps: (1) hit that panel's endpoint with curl (smoke-test sequence in section 1); (2) if it fails, open the matching
+An **OFFLINE** tag (dashed amber) on a panel means its data did not load: you see the last real data, which may be out of date, or a
+"Could not load" message. Steps: (1) hit that panel's endpoint with curl (smoke-test sequence in section 1); (2) if it fails, open the matching
 workflow in n8n, confirm it is Active and check the last execution error; (3) common causes: workflow
 inactive, Notion DB not shared with the integration, property name changed in Notion, CORS/Access origin
 mismatch (browser console shows a blocked request while curl works). The Activity Log note
@@ -212,7 +212,7 @@ curl -s https://ops.hightidewash.net/webhook/jarvis/war-mode
 
 ## 6. Incident checklist
 
-**n8n down** (badge `sample data (n8n unreachable)`):
+**n8n down** (badge `offline (n8n unreachable)`):
 1. SSH to the VM (Oracle Cloud console if SSH fails). Check Caddy and n8n are running (`systemctl status caddy`;
    n8n via however you run it, for example `docker ps`). Restart the one that is down.
 2. `curl -sI https://ops.hightidewash.net` to test TLS/Caddy; read Caddy and n8n logs.
@@ -245,7 +245,7 @@ curl -s https://ops.hightidewash.net/webhook/jarvis/war-mode
   (`n8n export:workflow --all --output=...`; credentials are not part of the safe export, never commit them). Keep
   the dated JSON files outside the repo or in a reviewed PR only after confirming no secrets are inside.
 - **Stop a workflow now:** n8n -> toggle Active off. Disabling Router/Conductor stops inbound processing; the
-  dashboard falls back to SAMPLE tags for panels it feeds.
+  dashboard shows OFFLINE tags on panels it feeds.
 - **Restore a workflow:** import the last known good JSON (this repo's version or your backup) over the broken
   one, re-pick credentials, re-check `REPLACE_WITH_*`, activate, re-run smoke tests.
 - **Repo/dashboard change:** `git revert <commit>` (or revert the PR on GitHub) and merge; Pages redeploys from

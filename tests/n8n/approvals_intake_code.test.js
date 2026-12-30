@@ -443,6 +443,19 @@ describe('Dashboard API: Build Chat Prompt', () => {
   });
 });
 
+describe('Dashboard API: chat model requests', () => {
+  test('Gemini Chat does not use a model closed to new keys, and leaves room for a full reply', () => {
+    const p = node(dash, 'Gemini Chat').parameters;
+    assert.ok(!/gemini-2\.5-flash/.test(p.url), p.url);
+    assert.ok(Number(/maxOutputTokens: (\d+)/.exec(p.jsonBody)[1]) >= 2048);
+  });
+  test('Anthropic Chat leaves room for thinking plus the reply', () => {
+    const b = node(dash, 'Anthropic Chat').parameters.jsonBody;
+    assert.ok(Number(/max_tokens: (\d+)/.exec(b)[1]) >= 4000);
+    assert.match(b, /output_config: \{ effort: 'low' \}/);
+  });
+});
+
 describe('Dashboard API: Shape Chat Reply', () => {
   const src = code(dash, 'Shape Chat Reply');
   const shapeR = (j) => run(src, { input: j === undefined ? [] : [j] })[0].json.body.reply;
